@@ -2,7 +2,21 @@
 
 ## Run Custom Debug Container
 
-docker run -it --rm --network storage ghcr.io/geoffgrav/my-custom-debug
+
+docker run -it --rm --name debug --network storage --network frontend ghcr.io/geoffgrav/debug:latest /bin/bash
+
+Sample: Docker Compose
+
+  debug:
+    image: ghcr.io/geoffgrav/debug:latest
+    container_name: debug
+    command: sleep infinity
+    networks:
+      - default
+      - storage
+      - frontend
+    stdin_open: true
+    tty: true
 
 ## Redis Commands (from inside the container)
 
